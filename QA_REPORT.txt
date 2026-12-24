@@ -1,0 +1,45 @@
+PASS   | privacy         | real rows copied into synthetic data  (0)
+PASS   | privacy         | real text values (8+ chars) in synthetic data  (0)
+PASS   | privacy         | real text values in synthetic outputs  (0)
+FAIL   | privacy         | pipeline.py: real data values in code  (1)
+REVIEW | privacy         | pipeline.py: real column names as words in code  (5 names)
+REVIEW | privacy         | pipeline.py: local folder path in code  (replace before publishing)
+PASS   | privacy         | drill_error.py: real data values in code  (0)
+REVIEW | privacy         | drill_error.py: real column names as words in code  (1 names)
+PASS   | privacy         | drill_error.py: local folder path in code
+FAIL   | privacy         | validate_synthetic.py: real data values in code  (1)
+PASS   | privacy         | validate_synthetic.py: real column names as words in code  (0 names)
+REVIEW | privacy         | validate_synthetic.py: local folder path in code  (replace before publishing)
+FAIL   | privacy         | refine_synthetic.py: real data values in code  (1)
+PASS   | privacy         | refine_synthetic.py: real column names as words in code  (0 names)
+REVIEW | privacy         | refine_synthetic.py: local folder path in code  (replace before publishing)
+FAIL   | privacy         | review_metadata.py: real data values in code  (1)
+REVIEW | privacy         | review_metadata.py: real column names as words in code  (1 names)
+REVIEW | privacy         | review_metadata.py: local folder path in code  (replace before publishing)
+PASS   | privacy         | qa_check.py: real data values in code  (0)
+REVIEW | privacy         | qa_check.py: real column names as words in code  (3 names)
+PASS   | privacy         | qa_check.py: local folder path in code
+PASS   | security        | raw file SHA-256 matches provenance
+PASS   | security        | raw file is read-only
+PASS   | security        | workspace is outside OneDrive
+PASS   | security        | .gitignore blocks outputs_pipeline_real/
+PASS   | security        | .gitignore blocks PRIVATE_*
+PASS   | security        | .gitignore blocks profiler_output/
+PASS   | security        | .gitignore blocks *.csv
+PASS   | security        | PRIVATE_* files only in private folders  (2 found, 0 elsewhere)
+PASS   | accuracy        | synthetic: row count matches
+PASS   | accuracy        | synthetic: status counts match recount  (0 mismatches)
+PASS   | accuracy        | synthetic: start-year counts match recount  (0 mismatches)
+PASS   | accuracy        | synthetic: enrolment median/IQR match recount  (0 mismatches)
+PASS   | accuracy        | synthetic: no counts of 1-4 visible  (0 cells)
+PASS   | accuracy        | real: row count matches
+PASS   | accuracy        | real: status counts match recount  (0 mismatches)
+PASS   | accuracy        | real: start-year counts match recount  (0 mismatches)
+PASS   | accuracy        | real: enrolment median/IQR match recount  (0 mismatches)
+PASS   | accuracy        | real: no counts of 1-4 visible  (0 cells)
+PASS   | reproducible    | pipeline re-run gives identical tables
+PASS   | reproducible    | synthetic data re-made identically (seed 42)
+PASS   | reproducible    | run_info.txt recorded for both runs
+INFO   | reproducible    | python 3.11.9, pandas 3.1.2
+
+QA SUMMARY: 30 PASS, 8 REVIEW, 4 FAIL

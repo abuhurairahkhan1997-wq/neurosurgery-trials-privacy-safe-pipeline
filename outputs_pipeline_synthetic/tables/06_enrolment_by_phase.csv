@@ -1,0 +1,51 @@
+column_006,studies_with_enrolment,median,q1,q3
+(blank),4768,50.0,25.0,112.0
+Category A,<5,,,
+Category A / Category B,<5,,,
+Category A / Category F,<5,,,
+Category A / Category G,<5,,,
+Category A / Category J,<5,,,
+Category B,109,50.0,12.0,112.0
+Category B / Category D,<5,,,
+Category B / Category E,<5,,,
+Category B / Category H,<5,,,
+Category C,121,75.0,25.0,162.0
+Category C / Category A,<5,,,
+Category D,107,50.0,12.0,94.0
+Category D / Category A,<5,,,
+Category D / Category B,<5,,,
+Category D / Category E,<5,,,
+Category D / Category G,<5,,,
+Category D / Category I,<5,,,
+Category E,99,50.0,12.0,118.5
+Category E / Category B,<5,,,
+Category E / Category C,<5,,,
+Category E / Category J,<5,,,
+Category F,76,50.0,25.0,103.0
+Category F / Category A,<5,,,
+Category F / Category B,<5,,,
+Category F / Category C,<5,,,
+Category F / Category D,<5,,,
+Category F / Category I,<5,,,
+Category F / Category J,<5,,,
+Category G,35,50.0,18.5,118.5
+Category G / Category A,<5,,,
+Category G / Category C,<5,,,
+Category G / Category J,<5,,,
+Category H,16,31.5,9.0,65.25
+Category H / Category B,<5,,,
+Category H / Category C,<5,,,
+Category H / Category D,<5,,,
+Category H / Category E,<5,,,
+Category I,38,68.5,25.0,184.75
+Category I / Category A,<5,,,
+Category I / Category C,<5,,,
+Category I / Category D,<5,,,
+Category I / Category J,<5,,,
+Category J,44,75.0,34.75,150.0
+Category J / Category B,<5,,,
+Category J / Category D,<5,,,
+Category J / Category E,<5,,,
+Category J / Category F,<5,,,
+Category J / Category G,<5,,,
+Category J / Category H,<5,,,

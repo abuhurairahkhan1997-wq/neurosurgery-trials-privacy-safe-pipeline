@@ -1,0 +1,18 @@
+check,value
+rows,5500
+duplicate column_001 values,0
+column_003 values not in YYYY-MM(-DD) form,0
+column_007 values that are not numbers,0
+negative column_007 values,0
+missing column_001 (%),0.0
+missing column_003 (%),0.5
+missing column_004 (%),2.3
+missing column_005 (%),0.0
+missing column_006 (%),87.1
+missing column_007 (%),0.5
+missing column_008 (%),0.5
+missing column_009 (%),0.0
+missing column_010 (%),0.0
+missing column_011 (%),14.8
+missing column_012 (%),14.9
+missing column_013 (%),15.0

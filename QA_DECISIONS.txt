@@ -1,0 +1,29 @@
+﻿QA DECISIONS - Step 9 final QA
+Date: 2026-12-23
+Reviewer: Pathan Abu Hurairah Rahman
+QA run: qa_check.py -> 30 PASS, 8 REVIEW, 4 FAIL (full list in QA_REPORT.txt)
+
+Passed: all security, scientific-accuracy and reproducibility checks, on both
+synthetic and real data. The synthetic data and synthetic outputs contain no
+real rows or values.
+
+Findings and decisions
+1. Local folder path in 4 scripts (pipeline.py, validate_synthetic.py,
+   refine_synthetic.py, review_metadata.py) - 4 x REVIEW
+   Decision: FIX. In the published copy the path is replaced with a
+   placeholder (data/raw/YOUR_REAL_FILE.csv). The private workspace keeps
+   the real path so it still runs.
+
+2. The word "neurosurgery" appears in code (in the folder path and the
+   pipeline description) and is also a value in the data - 4 x FAIL
+   Decision: 3 are cleared by fix 1. The remaining one (pipeline.py
+   description) is ACCEPTED: it is the project topic, already public in the
+   repository name and README, and the source is the public
+   ClinicalTrials.gov registry.
+
+3. Column meanings named in code (e.g. status, phase, enrolment) - 4 x REVIEW
+   Decision: ACCEPTED for this public dataset; these are public
+   ClinicalTrials.gov field names. For confidential data, this "roles" block
+   would move to a private, git-ignored file.
+
+Outcome: approved for publication once fix 1 is applied (done in Step 10).

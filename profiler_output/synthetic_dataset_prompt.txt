@@ -1,0 +1,249 @@
+Act as a senior data engineer and data analyst.
+
+TASK
+Write one complete, executable Python script that generates an
+entirely fictional synthetic dataset matching the structural
+metadata below. It may contain several linked tables. I will use it
+to build and test a reusable data analytics pipeline, and later run
+that pipeline on the real data inside my organisation's secure
+environment after renaming its tables and columns to the same aliases.
+
+SYNTHETIC DATA REQUIREMENTS
+- Create every table listed, keeping the exact table aliases, column
+  aliases and column order. Use a configurable row count per table
+  within each range given.
+- Reproduce each column's field_type, storage_dtype and format_hint
+  exactly (e.g. DD/MM/YYYY text dates stay text; "Â£1,234.50" text
+  amounts stay text). The pipeline must handle the real formats.
+- Relationships: child key values must come from the parent table's
+  key column, with the given orphan share and rows-per-parent range,
+  so joins behave like the real data.
+- Rules: enforce every listed rule (e.g. column_009 = column_007 x
+  column_008; a date on/after another; each value of one column maps
+  to one value of another), breaking it only for the given share.
+- Approximate missing-value, uniqueness and duplicate bands, and
+  reproduce every data_quality_note at a configurable rate.
+- Where off_format_value_percentage_band is given, make that share of
+  values deliberately inconsistent (another date format, "TBC",
+  "#VALUE!") so the pipeline learns to handle them.
+- Use realistic but fictional values (Faker; example.com emails;
+  invented categories). Credential or sensitive fields get obvious fakes.
+- Do NOT invent rules or links that are not listed.
+- Configurable random seed; all settings at the top.
+- Save each table as CSV (and all tables as one Excel workbook if there
+  are several), and print a validation summary against the metadata.
+- Use pandas, NumPy and Faker only.
+
+IMPORTANT
+- This metadata contains no real records, values or names.
+- Every generated value must be fictional.
+- Do not try to reconstruct or guess the original data.
+
+DATASET METADATA
+{
+  "kit_version": "1.0.0",
+  "dataset_purpose": "Synthetic data generation for pipeline development",
+  "source_file_type": ".csv",
+  "number_of_tables": 1,
+  "tables": [
+    {
+      "table": "table_01",
+      "number_of_rows": "1,001-10,000",
+      "number_of_columns": 14,
+      "duplicate_row_percentage_band": "0%",
+      "fully_empty_row_percentage_band": "0%",
+      "columns": [
+        {
+          "column": "column_001",
+          "storage_dtype": "str",
+          "field_type": "High-uniqueness text (identifier or free text)",
+          "name_based_hint": "Identifier or key",
+          "format_hint": "Structured code with pattern AAA99999999 (same letters in every value)",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "1,001-10,000",
+          "uniqueness_percentage_band": "100%",
+          "all_non_null_values_unique": true,
+          "typical_text_length": "medium (11-40 characters)"
+        },
+        {
+          "column": "column_002",
+          "storage_dtype": "str",
+          "field_type": "Free text (long, sentence-like)",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "1,001-10,000",
+          "uniqueness_percentage_band": "75-100%",
+          "all_non_null_values_unique": false
+        },
+        {
+          "column": "column_003",
+          "storage_dtype": "str",
+          "field_type": "General text",
+          "name_based_hint": "Date or time field",
+          "missing_percentage_band": "0-1%",
+          "distinct_value_band": "1,001-10,000",
+          "uniqueness_percentage_band": "50-75%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_004",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "2-10",
+          "uniqueness_percentage_band": "0-1%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)",
+          "data_quality_notes": [
+            "Contains text placeholders for missing values (e.g. 'N/A', 'unknown', '-' or blank strings)"
+          ]
+        },
+        {
+          "column": "column_005",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "2-10",
+          "uniqueness_percentage_band": "0-1%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "medium (11-40 characters)"
+        },
+        {
+          "column": "column_006",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "75-100%",
+          "distinct_value_band": "2-10",
+          "uniqueness_percentage_band": "1-5%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_007",
+          "storage_dtype": "float64",
+          "field_type": "Decimal numeric",
+          "missing_percentage_band": "0-1%",
+          "distinct_value_band": "101-1,000",
+          "uniqueness_percentage_band": "5-25%",
+          "all_non_null_values_unique": false,
+          "decimal_places": 0,
+          "whole_numbers_only": true,
+          "contains_negative_values": false,
+          "contains_zero_values": true,
+          "zero_percentage_band": "1-5%",
+          "distribution_shape": "right-skewed (long tail of high values)",
+          "outlier_percentage_band": "5-25%",
+          "negative_percentage_band": "0%",
+          "typical_magnitude": 50.0,
+          "typical_range": [
+            0.0,
+            3000.0
+          ],
+          "spread": "very wide",
+          "data_quality_notes": [
+            "Whole numbers stored as decimals because of missing values (pandas behaviour)"
+          ],
+          "size_rank_among_numeric_columns": 1
+        },
+        {
+          "column": "column_008",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "0-1%",
+          "distinct_value_band": "2-10",
+          "uniqueness_percentage_band": "0-1%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_009",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "2-10",
+          "uniqueness_percentage_band": "0-1%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_010",
+          "storage_dtype": "str",
+          "field_type": "General text",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "1,001-10,000",
+          "uniqueness_percentage_band": "50-75%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "medium (11-40 characters)",
+          "data_quality_notes": [
+            "Same values appear with inconsistent capitalisation"
+          ]
+        },
+        {
+          "column": "column_011",
+          "storage_dtype": "str",
+          "field_type": "Categorical text",
+          "missing_percentage_band": "5-25%",
+          "distinct_value_band": "11-50",
+          "uniqueness_percentage_band": "1-5%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_012",
+          "storage_dtype": "str",
+          "field_type": "General text",
+          "missing_percentage_band": "5-25%",
+          "distinct_value_band": "51-100",
+          "uniqueness_percentage_band": "5-25%",
+          "all_non_null_values_unique": false,
+          "typical_text_length": "short (1-10 characters)"
+        },
+        {
+          "column": "column_013",
+          "storage_dtype": "float64",
+          "field_type": "Decimal numeric",
+          "missing_percentage_band": "5-25%",
+          "distinct_value_band": "11-50",
+          "uniqueness_percentage_band": "0-1%",
+          "all_non_null_values_unique": false,
+          "decimal_places": 0,
+          "whole_numbers_only": true,
+          "contains_negative_values": false,
+          "contains_zero_values": false,
+          "zero_percentage_band": "0%",
+          "distribution_shape": "right-skewed (long tail of high values)",
+          "negative_percentage_band": "0%",
+          "typical_magnitude": 1.0,
+          "typical_range": [
+            1.0,
+            3.0
+          ],
+          "spread": "narrow",
+          "data_quality_notes": [
+            "Whole numbers stored as decimals because of missing values (pandas behaviour)"
+          ],
+          "size_rank_among_numeric_columns": 2
+        },
+        {
+          "column": "column_014",
+          "storage_dtype": "str",
+          "field_type": "Text",
+          "format_hint": "URL-like values",
+          "missing_percentage_band": "0%",
+          "distinct_value_band": "1,001-10,000",
+          "uniqueness_percentage_band": "100%",
+          "all_non_null_values_unique": true
+        }
+      ],
+      "rules": [
+        {
+          "type": "one_value_per_group",
+          "from": "column_006",
+          "to": "column_005",
+          "rule": "each column_006 value has one column_005 value",
+          "groups_breaking_rule_band": "0%"
+        }
+      ]
+    }
+  ]
+}

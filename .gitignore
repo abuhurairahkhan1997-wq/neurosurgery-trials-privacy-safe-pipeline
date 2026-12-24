@@ -1,0 +1,19 @@
+﻿# Never publish real data or private files
+data/raw/
+PRIVATE_*
+outputs_real/
+outputs_pipeline_real/
+*.xlsx
+*.xls
+*.parquet
+.venv/
+__pycache__/
+*.pyc
+# CSV, JSON and PNG files only where approved
+*.csv
+!synthetic_data/synthetic_dataset.csv
+!outputs_pipeline_synthetic/tables/*.csv
+*.json
+!profiler_output/metadata.json
+*.png
+!outputs_pipeline_synthetic/figures/*.png
