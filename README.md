@@ -37,7 +37,18 @@ Data-quality checks; studies by status, study type, phase, start year, sponsor
 class; enrolment median and IQR by phase and enrolment type; top conditions,
 intervention types and countries; countries per study.
 **The synthetic outputs use fictional categories ("Category B") and do not
-describe real trials.** Real-data results stay private.
+describe real trials.** Study-level real data stays private.
+
+## Key findings (real data)
+Released after a manual output check: aggregated counts only, counts below 5
+suppressed, no study-level details.
+- 1,953 neurosurgery studies analysed
+- Most common status: COMPLETED (906 studies, 46.4%)
+- Start years 2002-2027 (years with at least 5 studies); busiest year 2026 (154 studies)
+- Most common phase (studies with a phase listed): PHASE4 (198 studies)
+- Median enrolment in that phase: 74 participants (IQR 42.5-124.8)
+- Most studied condition: Parkinson Disease (159 studies)
+- Studies listing 2 or more countries: 46 (2.4%)
 
 ## Privacy safeguards
 - Column aliases only; free-text columns (titles, links) never analysed
@@ -62,7 +73,7 @@ step1_profiler.py.
 - Synthetic data copies structure and rough distributions, not real relationships
 - Primary small-count suppression only (no secondary suppression)
 - Combined phases (e.g. Phase 1 / Phase 2) are treated as their own category
-- Registry data quality depends on what sponsors report
+- Registry data quality depends on what sponsors report; recent and future start dates are often planned dates, and some enrolment figures are estimates
 
 ## Built with
 [privacy-safe-analysis-kit](https://github.com/abuhurairahkhan1997-wq/privacy-safe-analysis-kit)
